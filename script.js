@@ -24,6 +24,7 @@ radioInput.addEventListener("change", displayColor);
 const numInput = document.querySelector("#num-input");
 const numOutput = document.querySelector("#num-output");
 
+
 const checkNumber = (e) => {
 	e.target.select();
 	const value = e.target.valueAsNumber;
@@ -42,10 +43,6 @@ const checkNumber = (e) => {
 };
 
 numInput.addEventListener("change", checkNumber);
-
-
-
-
 
 
 const continentInput = document.querySelector("#text-input");
@@ -98,7 +95,6 @@ const displayContinent = (e) => {
 	).length;
 	continentAlert.textContent = `Yes! ${name} is a continent. ${count} out of 7`;
 };
-
 continentInput.addEventListener("change", displayContinent);
 continentInput.addEventListener("keydown", (e) => {
 	if (e.key === "Enter") {
@@ -112,7 +108,7 @@ const humanCheckbox = document.querySelector("#human");
 const submitButton = document.querySelector("#submit");
 const body = document.querySelector("body");
 const backgroundAlert = document.querySelector("#sr-background-alert");
-
+//background
 const changeBackground = (e) => {
 	e.preventDefault();
 
@@ -128,6 +124,9 @@ const changeBackground = (e) => {
 
 const backColorForm = document.querySelector("#back_color");
 backColorForm.addEventListener("submit", changeBackground);
+
+
+
 
 
 // getRandomInt() - gets a random number between 1 and 100
