@@ -15,8 +15,8 @@
       <div class="section">
         <h1>What's Your Favorite Color?</h1>
         
-        <legend>Pick a color!</legend>
         <form id="fav_color" action="#">
+          <legend>Pick a color!</legend>
           <input type="radio" id="blue" name="fav_color" value="blue">
           <label for="blue">Blue</label>
           <input type="radio" id="green" name="fav_color" value="green">
@@ -32,13 +32,15 @@
       <!-- Part 2 -->
       <div class="section">
         <h1>Guess the Number (1 to 100)</h1>
-        <input id="num-input" class="input" type="number">
-        <h2 id="num-output" class="sr-only" aria-live="polite" aria-atomic="true"></h2>
+        <label class="sr-only" for="num-input">Enter a number from 1 to 100</label>
+        <input id="num-input" class="input" type="number" min="1" max="100">
+        <h2 id="num-output" aria-live="polite" aria-atomic="true"></h2>
       </div>
 
       <!-- Part 3 -->
       <div class="section">
         <h1>Name All 7 Continents</h1>
+        <label class="sr-only" for="text-input">Enter a continent name</label>
         <input id="text-input" class="input" type="text">
         <div id="text-output">
           <div class="row">
@@ -54,22 +56,22 @@
           </div>
         </div>
         
-        <div id="sr-continent-alert" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="sr-continent-alert" class="alert" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <!-- Part 4 -->
       <div class="section">
         <h1>Change the Background Color</h1>
         <form id="back_color" action="#">
-          <legend class="hidden">Pick a color!</legend>
+          <label class="sr-only" for="color">Choose a background color</label>
           <input type="color" id="color" name="background_color" value="#FFFEEE">
           <div id="robot-validation">
             <input type="checkbox" id="human" name="is_human">
-            <label for="human">I'm not a Robot <p id="red">*</p></label>
+            <label for="human">I'm not a Robot <span id="red">*</span></label>
           </div>
           <input type="submit" id="submit" value="Change Background">
         </form>
-        <div id="sr-background-alert" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="sr-background-alert" class="alert" aria-live="polite" aria-atomic="true"></div>
       </div>
       
     </div>

@@ -9,17 +9,44 @@ const displayColor = (e) => {
 	const color = e.target.value.toLowerCase();
 
 	if (color === "blue") {
-		radioOutput.innerHTML = "You picked blue 💙";
+		radioOutput.textContent = "You picked blue 💙";
 	} else if (color === "green") {
-		radioOutput.innerHTML = "You picked green 💚";
+		radioOutput.textContent = "You picked green 💚";
 	} else if (color === "pink") {
-		radioOutput.innerHTML = "You picked pink 💕";
+		radioOutput.textContent = "You picked pink 💕";
 	} else if (color === "black") {
-		radioOutput.innerHTML = "You picked black 🖤";
+		radioOutput.textContent = "You picked black 🖤";
 	}
 };
 
 radioInput.addEventListener("change", displayColor);
+
+const numInput = document.querySelector("#num-input");
+const numOutput = document.querySelector("#num-output");
+
+const checkNumber = (e) => {
+	e.target.select();
+	const value = e.target.valueAsNumber;
+
+	if (Number.isNaN(value)) {
+		numOutput.textContent = "";
+	} else if (value < 1 || value > 100) {
+		numOutput.textContent = "Please enter a number from 1 to 100";
+	} else if (value < randomNumber) {
+		numOutput.textContent = `Not ${value}, guess higher!`;
+	} else if (value > randomNumber) {
+		numOutput.textContent = `Not ${value}, guess lower!`;
+	} else {
+		numOutput.textContent = `Hurray! You got it! It's ${value}`;
+	}
+};
+
+numInput.addEventListener("change", checkNumber);
+
+
+
+
+
 
 const continentInput = document.querySelector("#text-input");
 const continentAlert = document.querySelector("#sr-continent-alert");
@@ -34,14 +61,26 @@ const continentImages = {
 };
 
 const displayContinent = (e) => {
+	e.target.select();
 	const input = e.target.value.trim().toLowerCase();
 	if (!input) {
 		continentAlert.textContent = "";
 		return;
 	}
 
-	const name = input[0].toUpperCase() + input.slice(1);
-	const image = continentImages[input.replace(/\s+/g, "")];
+	const normalizedInput = input.replace(/[\s-]+/g, "");
+	const image = continentImages[normalizedInput];
+	const continentNames = {
+		northamerica: "North America",
+		europe: "Europe",
+		asia: "Asia",
+		southamerica: "South America",
+		africa: "Africa",
+		australia: "Australia",
+		antarctica: "Antarctica",
+	};
+	const name = continentNames[normalizedInput]
+		|| input.replace(/(^|\s)\S/g, (letter) => letter.toUpperCase());
 
 	if (!image) {
 		continentAlert.textContent = `${name} is not a continent`;
@@ -61,6 +100,12 @@ const displayContinent = (e) => {
 };
 
 continentInput.addEventListener("change", displayContinent);
+continentInput.addEventListener("keydown", (e) => {
+	if (e.key === "Enter") {
+		e.preventDefault();
+		displayContinent(e);
+	}
+});
 
 const colorInput = document.querySelector("#color");
 const humanCheckbox = document.querySelector("#human");
@@ -73,6 +118,7 @@ const changeBackground = (e) => {
 
 	if (humanCheckbox.checked) {
 		body.style.background = colorInput.value;
+		body.style.color = is_dark(colorInput.value) ? "white" : "black";
 		backgroundAlert.textContent = `Background color changed to ${colorInput.value}`;
 	} else {
 		backgroundAlert.textContent =
@@ -80,7 +126,8 @@ const changeBackground = (e) => {
 	}
 };
 
-submitButton.addEventListener("click", changeBackground);
+const backColorForm = document.querySelector("#back_color");
+backColorForm.addEventListener("submit", changeBackground);
 
 
 // getRandomInt() - gets a random number between 1 and 100
