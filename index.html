@@ -26,14 +26,14 @@
           <input type="radio" id="black" name="fav_color" value="black">
           <label for="black">Black</label>
         </form>
-        <div id="radio-output"></div>
+        <div id="radio-output" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <!-- Part 2 -->
       <div class="section">
         <h1>Guess the Number (1 to 100)</h1>
         <input id="num-input" class="input" type="number">
-        <h2 id="num-output">YOUR GUESSING GAME OUTPUT HERE</h2>
+        <h2 id="num-output" class="sr-only" aria-live="polite" aria-atomic="true"></h2>
       </div>
 
       <!-- Part 3 -->
@@ -42,19 +42,19 @@
         <input id="text-input" class="input" type="text">
         <div id="text-output">
           <div class="row">
-            <img id="north-america" src="img/na.png" alt="North America">
-            <img id="europe" src="img/eu.png" alt="Europe">
-            <img id="asia" src="img/as.png" alt="Asia">
-            <img id="south-america" src="img/sa.png" alt="South America">
+            <img id="north-america" class="hidden" src="img/na.png" alt="North America">
+            <img id="europe" class="hidden" src="img/eu.png" alt="Europe">
+            <img id="asia" class="hidden" src="img/as.png" alt="Asia">
+            <img id="south-america" class="hidden" src="img/sa.png" alt="South America">
           </div>
-          <div class="row" aria-live="polite" aria-atomic="true">
-            <img id="africa" src="img/af.jpg" alt="Africa">
-            <img id="australia" src="img/au.png" alt="Australia">
-            <img id="antarctica" src="img/ar.jpg" alt="Antarctica">
+          <div class="row">
+            <img id="africa" class="hidden" src="img/af.jpg" alt="Africa">
+            <img id="australia" class="hidden" src="img/au.png" alt="Australia">
+            <img id="antarctica" class="hidden" src="img/ar.jpg" alt="Antarctica">
           </div>
         </div>
         
-        <div id="sr-continent-alert">YOUR CONTINENT OUTPUT HERE</div>
+        <div id="sr-continent-alert" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <!-- Part 4 -->
@@ -69,6 +69,7 @@
           </div>
           <input type="submit" id="submit" value="Change Background">
         </form>
+        <div id="sr-background-alert" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </div>
       
     </div>

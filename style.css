@@ -49,6 +49,12 @@ img {
   display: none;
 }
 
+.sr-only {
+  opacity: 0;
+  z-index: -1;
+  position: absolute;
+}
+
 #fav_color {
   display: flex;
   justify-content: space-around;
