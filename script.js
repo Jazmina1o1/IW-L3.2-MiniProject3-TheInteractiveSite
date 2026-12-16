@@ -4,9 +4,20 @@ console.log(randomNumber);
 
 const radioInput = document.querySelector("#fav_color");
 const radioOutput = document.querySelector("#radio-output");
+const favoriteSection = radioInput.closest(".section");
+const favoriteBackgrounds = {
+	blue: "#e8f1ff",
+	green: "#eaf6e8",
+	pink: "#fff0f5",
+	black: "#e9e7eb",
+};
 // This function displays the color selected 
 const displayColor = (e) => {
 	const color = e.target.value.toLowerCase();
+	favoriteSection.style.setProperty(
+		"--favorite-background",
+		favoriteBackgrounds[color],
+	);
 
 	if (color === "blue") {
 		radioOutput.textContent = "You picked blue 💙";
@@ -108,14 +119,42 @@ const humanCheckbox = document.querySelector("#human");
 const submitButton = document.querySelector("#submit");
 const body = document.querySelector("body");
 const backgroundAlert = document.querySelector("#sr-background-alert");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
+let selectedBackgroundColor = null;
+
+themeToggle.addEventListener("click", () => {
+	const isDarkMode = body.classList.toggle("dark-mode");
+	themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+	themeToggle.setAttribute(
+		"aria-label",
+		isDarkMode ? "Turn off dark mode" : "Turn on dark mode",
+	);
+	themeIcon.src = isDarkMode ? "img/on.jpeg" : "img/off.jpg";
+
+	if (isDarkMode) {
+		body.style.removeProperty("background");
+		body.style.removeProperty("color");
+	} else if (selectedBackgroundColor) {
+		body.style.background = selectedBackgroundColor;
+		body.style.color = is_dark(selectedBackgroundColor) ? "white" : "black";
+	}
+});
+
 //background
 const changeBackground = (e) => {
 	e.preventDefault();
 
 	if (humanCheckbox.checked) {
-		body.style.background = colorInput.value;
-		body.style.color = is_dark(colorInput.value) ? "white" : "black";
-		backgroundAlert.textContent = `Background color changed to ${colorInput.value}`;
+		selectedBackgroundColor = colorInput.value;
+		if (body.classList.contains("dark-mode")) {
+			backgroundAlert.textContent =
+				`Background color saved and will be used when dark mode is off`;
+		} else {
+			body.style.background = selectedBackgroundColor;
+			body.style.color = is_dark(selectedBackgroundColor) ? "white" : "black";
+			backgroundAlert.textContent = `Background color changed to ${selectedBackgroundColor}`;
+		}
 	} else {
 		backgroundAlert.textContent =
 			"Background color not changed. Please, select 'I'm not a robot'.";
